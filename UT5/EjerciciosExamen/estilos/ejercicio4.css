@@ -1,0 +1,23 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+table {
+  margin: 15px auto;
+  border-collapse: collapse;
+}
+
+td {
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 1px solid #ccc;
+}
+
+.pared     { background-color: black; }
+.camino    { background-color: white; }
+.inicio    { background-color: green; }
+.fin       { background-color: red; }
+.recorrido { background-color: lightblue; }
+.jugador   { background-color: blue; }

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>LABERINTO</title>
+    <link rel="stylesheet" href="../style/ejercicio4.css">
+    <script src="../scripts/ejercicio4.js" defer></script>
+    <title> Laberintos </title>
+</head>
+
+<body onload="iniciar()">
+    <h1>El laberinto</h1>
+
+    <select id="selector" onchange="actualizarLaberinto()">
+        <option value="z" id="z">Elige un laberinto</option>
+    </select>
+
+    <h2 id="titulo"></h2>
+
+    <div id="laberinto"></div>
+
+    <p id="mensaje"></p>
+
+    <button type="button" id="reiniciar"> Reiniciar </button>
+</body>
+
+</html>

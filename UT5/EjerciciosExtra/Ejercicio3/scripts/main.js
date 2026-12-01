@@ -1,4 +1,4 @@
-// Creamos los 100 recuadros de la zona de dibujo
+    // Creamos los 100 recuadros de la zona de dibujo
 function crearCuadros() {
 
     let zona = document.getElementById("zonaDibujo");
