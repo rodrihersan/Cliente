@@ -116,6 +116,51 @@ elemento hijo del nuevo div creado.
 
     4.Elimina la última fila de la lista nueva. Esta acción se desencadenará al pasar el
 ratón por encima del encabezado h1 que hay en la página.*/
+/*
+----------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------
+EJERCICIO 1 UT6
+window.onload = function() {
+let encabezadosH2 = document.getElementsByTagName("h2");
+
+encabezadosH2[0].addEventListener("click", invisibilizarParrafos);
+
+let etiqueta = document.getElementsByTagName("label")[3];
+etiqueta. addEventListener("mouseover", eliminarAtributoName);
+
+encabezadosH2[2].addEventListener("mouseover", asignarAtributoNombre);
+}
+----------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------*/
+
+//Ejercicio2 UT6
+window.onload = function() {
+
+    let cuerpo = document.body;
+
+    let posicion = document.createElement("p");
+    cuerpo.appendChild(posicion);
+
+    // Evento para mover el ratón
+    cuerpo.addEventListener("mousemove", function(event) {
+
+        posicion.innerHTML = "Posición respecto a la pantalla: " +
+            "X: " + event.screenX + " Y: " + event.screenY +
+            "<br>Posición respecto a la página: " +
+            "X: " + event.pageX + " Y: " + event.pageY;
+
+    });
+
+    // Evento para pulsar una tecla
+    cuerpo.addEventListener("keydown", function(event) {
+
+        alert("Key: " + event.key + "Code: " + event.code);
+
+    });
+
+}
 
 //1
 function primerParrafo() {
@@ -153,6 +198,7 @@ function tercerParrafo(){
 }
 
 //3
+document.getElementsByTagName("h2")[0].addEventListener("click",crearDiv, true);
 function crearDiv() {
     let divNuevo = document.createElement("div");
 
@@ -237,6 +283,7 @@ asignada la clase par. */
 
 // 1. Asignar el estilo normal a todos los párrafos
 
+
 let parrafos = document.getElementsByTagName("p");
 
 for (let i = 0; i < parrafos.length; i++) {
@@ -247,21 +294,23 @@ for (let i = 0; i < parrafos.length; i++) {
 // 2. Al hacer doble click, cambiar el estilo de los párrafos
 // cuya posición sea múltiplo de 3
 
-function cambiarParrafos() {
-    let parrafos = document.getElementsByTagName("p");
+    function cambiarParrafos() {
+        let parrafos = document.getElementsByTagName("p");
 
-    for (let i = 0; i < parrafos.length; i++) {
-        if ((i + 1) % 3 == 0) {
-            parrafos[i].className = "parrafosEspecial";
+        for (let i = 0; i < parrafos.length; i++) {
+            if ((i + 1) % 3 == 0) {
+                parrafos[i].className = "parrafosEspecial";
+            }
+        }
+
+        // 3. Cambiar el fondo de los elementos de lista
+        // que tengan la clase par
+
+        let elementosPar = document.getElementsByClassName("par");
+
+        for (let i = 0; i < elementosPar.length; i++) {
+            elementosPar[i].classList.add("fondoPar");
         }
     }
 
-    // 3. Cambiar el fondo de los elementos de lista
-    // que tengan la clase par
-
-    let elementosPar = document.getElementsByClassName("par");
-
-    for (let i = 0; i < elementosPar.length; i++) {
-        elementosPar[i].classList.add("fondoPar");
-    }
-}
+document.getElementById("")
