@@ -13,13 +13,22 @@ function validarFormulario(event) {
     }
 
     let tel = document.getElementsByName("telefono")[0];
-    if (!tel.validity.valid.patternMismatch){
+    if (!tel.validity.valid){
          textoAvisos += "Debe incluir un telefono valido \n";
+    }
+
+    if (!tel.validity.patternMismatch){
+         textoAvisos += "El telefono no cumple con los requisitos \n";
     }
 
     let email = document.getElementsByName("correoE")[0];
     if (!email.validity.valid) {
         textoAvisos += "Debe incluir un email valido \n";
+    }
+
+    let fecha = document.getElementsByName("fecha")[0];
+    if (!fecha.validity.valid) {
+        textoAvisos += "Debe incluir una fecha valida \n";
     }
 
     if (textoAvisos != ""){
