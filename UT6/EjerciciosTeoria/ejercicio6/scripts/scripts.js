@@ -4,21 +4,30 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function validarFormulario(event) {
+    let avisoAnterior = document.querySelector(".bordeRojo");
+
+    if (avisoAnterior != null) {
+        avisoAnterior.remove();
+    }
+
     event.preventDefault();
     let textoAvisos = "";
     let nombre = document.getElementsByName("nombreCliente")[0];
     
-    if (!nombre.validity.valid) {
+    if (!nombre.validity.valid) { //valid valida todos los ateibutos, en este caso required y el pattern
         textoAvisos += "Debe incluir un nombre \n";
     }
 
+
     let tel = document.getElementsByName("telefono")[0];
     if (!tel.validity.valid){
-         textoAvisos += "Debe incluir un telefono valido \n";
-    }
-
-    if (!tel.validity.patternMismatch){
-         textoAvisos += "El telefono no cumple con los requisitos \n";
+        if(tel.validity.valueMissing){
+            textoAvisos += "El apartado telefono debe tener un numero de telefono \n";
+        }else if(tel.validity.patternMismatch){
+            textoAvisos += "El patron introducido no es valido. Patron aceptado: NNN NNN NNN \n";
+        }else{
+            textoAvisos += "Otro error";
+        }
     }
 
     let email = document.getElementsByName("correoE")[0];
@@ -26,9 +35,18 @@ function validarFormulario(event) {
         textoAvisos += "Debe incluir un email valido \n";
     }
 
+    let taxi = document.getElementsByName("taxi")[0];
+    if (taxi.validity.valueMissing) {
+        textoAvisos += "Debe seleccionar un tipo de vehículo \n";
+    }
+
     let fecha = document.getElementsByName("fecha")[0];
-    if (!fecha.validity.valid) {
-        textoAvisos += "Debe incluir una fecha valida \n";
+    if (fecha.validity.valueMissing) {
+        textoAvisos += "Debe introducir una fecha \n";
+    }
+
+    if (fecha.validity.rangeUnderflow) {
+        textoAvisos += "No se puede reservar una fecha anterior a hoy \n";
     }
 
     if (textoAvisos != ""){

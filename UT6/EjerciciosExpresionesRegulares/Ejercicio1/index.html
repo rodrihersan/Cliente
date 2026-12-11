@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio1</title>
+    <link rel="stylesheet" href="./estilos/estilos.css">
+    <script src="./javascript/js.js" defer></script>
+</head>
+<body>
+    <form method="get" action="#" novalidate>
+        <label>cadena de caracteres alfanuméricos
+          <input type="text" name="caracteres10" minlength="10" maxlength="10" pattern="[A-Za-z0-9]{10}" required />
+        </label>
+
+        <label>cadena de caracteres alfanuméricos 3 ultimos digitos
+          <input type="text" name="caracteres10y3numeros" minlength="10" maxlength="10" pattern="[A-Za-z0-9]{7}\d{3}$" required />
+        </label>
+
+        <label>Fecha de la reserva (DD-MM-AAAA o DD-MM-AA) </label>
+          <input type="text" name="fecha"  required /><br />
+
+        <label>Correo electrónico (es, com, ne u org.)
+          <input type="email" name="correoE" required/>
+        </label>
+
+
+
+        <label>Contraseña (8 caracteres mayúsculas, minúsculas, números y un carácter no alfanumérico)
+          <input type="password" name="correoE" minlength="8" required/>
+        </label>
+
+        <fieldset>
+          <legend>¿Qué vehículo necesita?</legend>
+          <label>
+            <input type="radio" name="taxi" required value="coche" /> Hasta 5  ><br />
+          <label>
+            <input type="radio" name="taxi" required value="furgoneta" /> Hasta9 plazas </label><br />
+          <label>
+            <input type="radio" name="taxi" required value="moto" /> Moto</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Extras</legend>
+          <label>
+            <input type="checkbox" name="extras" value="asientoBebe" /> Silla para bebé
+          </label>
+          <label>
+            <input type="checkbox" name="extras" value="sillaRuedas" /> Acceso para silla de ruedas
+          </label>
+          <label>
+            <input type="checkbox" name="extras" value="casco" /> Casco  </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Datos del Destino</legend>
+
+          <label>Fecha de la reserva </label>
+          <input type="date" name="fecha" min="2026-12-11" required /><br />
+          <label>Destino </label>
+          
+          <select id="destino">
+            <option value="aeropuerto">Aeropuerto</option>
+            <option value="estacionTren">Estación de tren</option>
+            <option value="direccionPropia">Otros</option>
+          </select>
+        </fieldset>
+        <button>Reservar</button> <!--Al estar en un form es tipo submit(enviar) aunque no salga. Si no queremos que se envien los datos ponemos type="button"-->
+      </form>
+</body>
+</html>

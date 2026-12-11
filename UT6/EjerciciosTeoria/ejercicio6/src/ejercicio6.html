@@ -18,7 +18,7 @@
           <input type="tel" name="telefono" required pattern="(\d{3} ){2}\d{3}"/>
         </label>
         <label>Correo electrónico
-          <input type="email" name="correoE" />
+          <input type="email" name="correoE" required/>
         </label>
 
         <fieldset>
@@ -47,7 +47,7 @@
           <legend>Datos del Destino</legend>
 
           <label>Fecha de la reserva </label>
-          <input type="date" name="fecha" required /><br />
+          <input type="date" name="fecha" min="2026-12-11" required /><br />
           <label>Destino </label>
           
           <select id="destino">
